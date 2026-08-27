@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UGC Strategy — Bumbu Bunda · Alfi Istiqomah</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F8F7FF;--ink:#120C2E;--purple:#5B21B6;--purple-md:#7C3AED;--purple-lt:#EDE9FE;--muted:#6B6880;--bd:#E4E0F0;--bd-purple:rgba(91,33,182,.2);--white:#fff}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65;min-height:100vh}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+.nav{position:sticky;top:0;z-index:99;background:rgba(248,247,255,.92);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--bd);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.nav-logo span{color:var(--purple)}
+.nav-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .15s}
+.nav-back:hover{color:var(--purple)}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5}
+.hero{background:linear-gradient(135deg,#0D0620 0%,#1E0A4A 50%,#2D1070 100%);padding:40px 24px 32px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(124,58,237,.2);top:-80px;right:-60px}
+.hero::after{content:'';position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(91,33,182,.15);bottom:-50px;left:30%}
+.hero-inner{max-width:860px;margin:0 auto;position:relative}
+.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(167,139,250,.7);margin-bottom:10px}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:700;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:6px}
+.hero-title em{color:#A78BFA;font-style:italic}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:20px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.htag{font-size:11px;font-weight:600;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);border:0.5px solid rgba(255,255,255,.15);padding:4px 10px;border-radius:20px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden}
+.hs{background:rgba(13,6,32,.6);padding:14px 16px}
+.hs-n{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff;line-height:1}
+.hs-n em{color:#fff;font-style:normal}
+.hs-l{font-size:10px;color:rgba(255,255,255,.35);margin-top:4px}
+.body{max-width:860px;margin:0 auto;padding:32px 24px 60px}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
+.divider{height:0.5px;background:var(--bd);margin:28px 0}
+.psi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.psi{border-radius:10px;padding:16px}
+.psi-p{background:#FEF2F2;border:0.5px solid #FECACA}
+.psi-s{background:#EFF6FF;border:0.5px solid #BFDBFE}
+.psi-i{background:#F0FDF4;border:0.5px solid #BBF7D0}
+.psi-lbl{font-size:11px;font-weight:700;margin-bottom:6px}
+.psi-p .psi-lbl{color:#DC2626}
+.psi-s .psi-lbl{color:#2563EB}
+.psi-i .psi-lbl{color:#16A34A}
+.psi-txt{font-size:12px;color:#374151;line-height:1.6}
+
+/* TYPE TABS */
+.type-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.ttab{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;color:var(--muted);cursor:pointer;border-radius:20px;border:1.5px solid var(--bd);background:var(--white);transition:all .18s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.ttab::after{content:"→";font-size:11px;opacity:0;transition:opacity .15s,transform .15s;transform:translateX(-4px)}
+.ttab:hover::after{opacity:1;transform:translateX(0)}
+.ttab.on{color:#fff;background:var(--purple);border-color:var(--purple)}
+.ttab.on::after{display:none}
+.ttab:hover:not(.on){border-color:var(--purple);color:var(--purple)}
+.type-panel{display:none}
+.type-panel.on{display:block}
+.type-header{margin-bottom:8px}
+.type-name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.type-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px;max-width:560px}
+
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vid-grid-6{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vid-card{border:0.5px solid var(--bd-purple);border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#1E0A4A,#2D1070)}
+.vid-thumb{aspect-ratio:9/16;position:relative;overflow:hidden;background:#0D0620}
+.vid-thumb iframe{width:100%;height:100%;border:none;display:block}
+.vid-meta{padding:8px 10px}
+.vid-views{font-size:11px;font-weight:700;color:#A78BFA}
+.vid-label{font-size:10px;color:rgba(255,255,255,.4);margin-top:2px}
+
+.takeaway{background:var(--white);border-left:3px solid var(--purple);border-radius:0 10px 10px 0;padding:16px 18px;border-top:0.5px solid var(--bd);border-right:0.5px solid var(--bd);border-bottom:0.5px solid var(--bd)}
+.tw-n{font-size:10px;font-weight:700;color:var(--purple);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.tw-b{font-size:13px;color:var(--muted);line-height:1.65}
+.nav-btns{display:flex;gap:10px;margin-top:32px;padding-top:24px;border-top:0.5px solid var(--bd)}
+.nbtn{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;padding:10px 20px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:all .18s}
+.nbtn.ghost{border:0.5px solid var(--bd);color:var(--muted);background:var(--white)}
+.nbtn.ghost:hover{border-color:var(--purple);color:var(--purple)}
+.nbtn.solid{background:var(--purple);color:#fff}
+.nbtn.solid:hover{background:var(--purple-md)}
+.nbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">alfi<span>.</span></div>
+  <a href="/" class="nav-back">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to portfolio
+  </a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Bumbu Bunda · UGC Content · Oct 2024 – Present</div>
+    <h1 class="hero-title">UGC Strategy — <em>Social Proof at Scale</em></h1>
+    <div class="hero-sub">PT SuksesCorp International · FMCG Food & Beverage · Surabaya</div>
+    <div class="hero-tags">
+      <span class="htag">UGC Strategy</span>
+      <span class="htag">Creator Management</span>
+      <span class="htag">Content Strategy</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n"><em>9.9</em>M</div><div class="hs-l">Top video views</div></div>
+      <div class="hs"><div class="hs-n"><em>8.5</em>M</div><div class="hs-l">2nd video views</div></div>
+      <div class="hs"><div class="hs-n"><em>3</em></div><div class="hs-l">UGC types</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <div class="sec-label">The challenge and approach</div>
+  <div class="psi-grid">
+    <div class="psi psi-p">
+      <div class="psi-lbl">🔴 Problem</div>
+      <div class="psi-txt">Branded content alone cannot build purchase confidence in a crowded MPASI market. Parents trust real people over polished ads, making authentic social proof a critical missing piece for a brand trying to earn credibility fast.</div>
+    </div>
+    <div class="psi psi-s">
+      <div class="psi-lbl">🔵 Solution</div>
+      <div class="psi-txt">Executed a 3-type UGC system targeting different trust layers. Customer testimonials captured genuine product experiences. KOL campaigns expanded reach through trusted creators. Daily lifestyle content normalized product usage in everyday parenting moments.</div>
+    </div>
+    <div class="psi psi-i">
+      <div class="psi-lbl">🟢 Impact</div>
+      <div class="psi-txt">Generated millions of organic views across all three content types, with top videos reaching 9.9M, 8.5M, and 4.8M views. The UGC ecosystem created continuous social proof that reinforced brand discovery and purchase intent without relying on paid reach.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">Content breakdown</div>
+  <div class="type-tabs">
+    <button class="ttab on" onclick="switchTab('customer')">Customer</button>
+    <button class="ttab" onclick="switchTab('kol')">KOL</button>
+    <button class="ttab" onclick="switchTab('daily')">Daily</button>
+  </div>
+
+  <!-- CUSTOMER -->
+  <div class="type-panel on" id="panel-customer">
+    <div class="type-header">
+      <div class="type-name">UGC Customer</div>
+    </div>
+    <div class="type-desc">Highlight real customer experiences to build trust, social proof, and stronger emotional connections with the brand.</div>
+    <div class="vid-grid-6">
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1HR4rBFRjcD1KJ4R3Tnua3FOmgbyRAagC/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">1M views</div><div class="vid-label">Customer #1</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/184AWS6eezxv7qqzrqyDijqyu5rGq8Ikv/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">8.5M views</div><div class="vid-label">Customer #2</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1x_41XbZH26Q83yXPu-XfmHsHhE8wpWxc/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">9.9M views</div><div class="vid-label">Customer #3</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1xfjRG-uZIQrXNw4lO8_nYs5UxuNv6Jcc/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">1.2M views</div><div class="vid-label">Customer #4</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1cpKhJnWZVfpbkIEzNFDvkHGjMI_EV6xI/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">1.2M views</div><div class="vid-label">Customer #5</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1arFEyEDzUrp-3704_ZXHY232DrFw1dLz/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">3.7M views</div><div class="vid-label">Customer #6</div></div></div>
+    </div>
+  </div>
+
+  <!-- KOL -->
+  <div class="type-panel" id="panel-kol">
+    <div class="type-header">
+      <div class="type-name">UGC KOL</div>
+    </div>
+    <div class="type-desc">Collaborate with creators who align with the brand's audience to increase awareness, credibility, and campaign performance.</div>
+    <div class="vid-grid-6">
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1imDAqkOM5vWzvWwEf6Co5-MA8ecAUHrl/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">3.4M views</div><div class="vid-label">KOL #1</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1aC-7qeEjXYZehul61F_I_fevSiPQ2wCl/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">1M views</div><div class="vid-label">KOL #2</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1mrHz4KSBWaE6KxvOtMPywSpDaCMm99BF/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">4M views</div><div class="vid-label">KOL #3</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/16pKhlnDgvlvOK78SzZO00ulnTgUA2k_P/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">1M views</div><div class="vid-label">KOL #4</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1xIru9z9opT7v5pLmG75jv8dOky4IaLJb/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">1M views</div><div class="vid-label">KOL #5</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1tfyDFnXt00LSMkS4KZtLPpvVBxRdwu4V/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">4.1M views</div><div class="vid-label">KOL #6</div></div></div>
+    </div>
+  </div>
+
+  <!-- DAILY -->
+  <div class="type-panel" id="panel-daily">
+    <div class="type-header">
+      <div class="type-name">UGC Daily</div>
+    </div>
+    <div class="type-desc">Showcase real-life product usage through relatable, lifestyle-driven content that encourages product adoption.</div>
+    <div class="vid-grid-6">
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1n6YShLMeZKXMIlHjymnpvtI90ckxanU0/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">2.8M views</div><div class="vid-label">Daily #1</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1_bN2VBeaxWzJxT31_r9JpCJ_h659_-oQ/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">4.8M views</div><div class="vid-label">Daily #2</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/17dXWfclTwOa9_M_LgXE1OpeK9MUzSHeG/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">3M views</div><div class="vid-label">Daily #3</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1g2jD-JnLX0X8reXw4DCvHW_TDSIOz0M6/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">425K views</div><div class="vid-label">Daily #4</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1_y2byFTjh-LAWxxGCFNIF6awtVObFY0x/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">348K views</div><div class="vid-label">Daily #5</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1nqeOX1zE_jY5ZLpY9K9MS_h13gxI8INX/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">887K views</div><div class="vid-label">Daily #6</div></div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">Key takeaway</div>
+  <div class="takeaway">
+    <div class="tw-n">Creative insight</div>
+    <div class="tw-b">Real people outperform polished content. Across all three UGC types, authentic creator and customer voices consistently drove higher reach and engagement, proving that social proof at scale is built through trust, not production value.</div>
+  </div>
+
+  <div class="nav-btns">
+    <a href="/bumbu-bunda/tiktok-ads" class="nbtn ghost">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      TikTok Ads
+    </a>
+    <a href="/bumbu-bunda/edu-content" class="nbtn solid">
+      Next: Edu Content
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+  </div>
+
+</div>
+
+<script>
+function switchTab(type) {
+  document.querySelectorAll('.ttab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.type-panel').forEach(p => p.classList.remove('on'));
+  event.target.classList.add('on');
+  document.getElementById('panel-' + type).classList.add('on');
+}
+</script>
+</body>
+</html>

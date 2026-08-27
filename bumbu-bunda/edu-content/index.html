@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education Content — Bumbu Bunda · Alfi Istiqomah</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F8F7FF;--ink:#120C2E;--purple:#5B21B6;--purple-md:#7C3AED;--muted:#6B6880;--bd:#E4E0F0;--bd-purple:rgba(91,33,182,.2);--white:#fff}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65;min-height:100vh}
+h1,h2{font-family:'Space Grotesk',sans-serif}
+.nav{position:sticky;top:0;z-index:99;background:rgba(248,247,255,.92);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--bd);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.nav-logo span{color:var(--purple)}
+.nav-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .15s}
+.nav-back:hover{color:var(--purple)}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5}
+.hero{background:linear-gradient(135deg,#0D0620,#1E0A4A,#2D1070);padding:40px 24px 32px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(124,58,237,.2);top:-80px;right:-60px}
+.hero-inner{max-width:860px;margin:0 auto;position:relative}
+.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(167,139,250,.7);margin-bottom:10px}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:700;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:6px}
+.hero-title em{color:#A78BFA;font-style:italic}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:20px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.htag{font-size:11px;font-weight:600;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);border:0.5px solid rgba(255,255,255,.15);padding:4px 10px;border-radius:20px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden}
+.hs{background:rgba(13,6,32,.6);padding:14px 16px}
+.hs-n{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff;line-height:1}
+.hs-n em{color:#fff;font-style:normal}
+.hs-l{font-size:10px;color:rgba(255,255,255,.35);margin-top:4px}
+.body{max-width:860px;margin:0 auto;padding:32px 24px 60px}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
+.divider{height:0.5px;background:var(--bd);margin:28px 0}
+.psi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.psi{border-radius:10px;padding:16px}
+.psi-p{background:#FEF2F2;border:0.5px solid #FECACA}
+.psi-s{background:#EFF6FF;border:0.5px solid #BFDBFE}
+.psi-i{background:#F0FDF4;border:0.5px solid #BBF7D0}
+.psi-lbl{font-size:11px;font-weight:700;margin-bottom:6px}
+.psi-p .psi-lbl{color:#DC2626}.psi-s .psi-lbl{color:#2563EB}.psi-i .psi-lbl{color:#16A34A}
+.psi-txt{font-size:12px;color:#374151;line-height:1.6}
+.type-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.ttab{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;color:var(--muted);cursor:pointer;border-radius:20px;border:1.5px solid var(--bd);background:var(--white);transition:all .18s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.ttab::after{content:"→";font-size:11px;opacity:0;transition:opacity .15s,transform .15s;transform:translateX(-4px)}
+.ttab:hover::after{opacity:1;transform:translateX(0)}
+.ttab.on{color:#fff;background:var(--purple);border-color:var(--purple)}
+.ttab.on::after{display:none}
+.ttab:hover:not(.on){border-color:var(--purple);color:var(--purple)}
+.type-panel{display:none}.type-panel.on{display:block}
+.type-name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.type-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px;max-width:560px}
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vid-card{border:0.5px solid var(--bd-purple);border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#1E0A4A,#2D1070)}
+.vid-thumb{aspect-ratio:9/16;overflow:hidden;background:#0D0620}
+.vid-thumb iframe{width:100%;height:100%;border:none;display:block}
+.vid-meta{padding:8px 10px}
+.vid-views{font-size:11px;font-weight:700;color:#A78BFA}
+.vid-label{font-size:10px;color:rgba(255,255,255,.4);margin-top:2px}
+.takeaway{background:var(--white);border-left:3px solid var(--purple);border-radius:0 10px 10px 0;padding:16px 18px;border-top:0.5px solid var(--bd);border-right:0.5px solid var(--bd);border-bottom:0.5px solid var(--bd)}
+.tw-n{font-size:10px;font-weight:700;color:var(--purple);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.tw-b{font-size:13px;color:var(--muted);line-height:1.65}
+.nav-btns{display:flex;gap:10px;margin-top:32px;padding-top:24px;border-top:0.5px solid var(--bd)}
+.nbtn{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;padding:10px 20px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:all .18s}
+.nbtn.ghost{border:0.5px solid var(--bd);color:var(--muted);background:var(--white)}
+.nbtn.ghost:hover{border-color:var(--purple);color:var(--purple)}
+.nbtn.solid{background:var(--purple);color:#fff}
+.nbtn.solid:hover{background:var(--purple-md)}
+.nbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">alfi<span>.</span></div>
+  <a href="/" class="nav-back">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to portfolio
+  </a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Bumbu Bunda · Education Content · Oct 2024 – Present</div>
+    <h1 class="hero-title">Education Content — <em>Trust Through Value</em></h1>
+    <div class="hero-sub">PT SuksesCorp International · FMCG Food & Beverage · Surabaya</div>
+    <div class="hero-tags">
+      <span class="htag">Content Strategy</span>
+      <span class="htag">Medical Collaboration</span>
+      <span class="htag">AI Content Creation</span>
+      <span class="htag">Copywriting</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n"><em>4</em>M</div><div class="hs-l">Top medical video</div></div>
+      <div class="hs"><div class="hs-n"><em>1.9</em>M</div><div class="hs-l">Top founder video</div></div>
+      <div class="hs"><div class="hs-n"><em>3</em></div><div class="hs-l">Edu content types</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <div class="sec-label">The challenge and approach</div>
+  <div class="psi-grid">
+    <div class="psi psi-p">
+      <div class="psi-lbl">🔴 Problem</div>
+      <div class="psi-txt">Parents in the MPASI category are overwhelmed with options and skeptical of brand claims. They rely on trusted medical voices, not marketing, to make purchasing decisions. Without credible expert validation, even quality products struggle to break through.</div>
+    </div>
+    <div class="psi psi-s">
+      <div class="psi-lbl">🔵 Solution</div>
+      <div class="psi-txt">Designed a 3-tier educational content system built around trust signals. AI-generated creatives simplified complex nutrition science into digestible formats. Founder storytelling humanized the brand. Certified pediatrician and clinical nutritionist collaborations established clinical authority.</div>
+    </div>
+    <div class="psi psi-i">
+      <div class="psi-lbl">🟢 Impact</div>
+      <div class="psi-txt">Repositioned Bumbu Bunda as a trusted health resource in the MPASI space. Medical-backed content reached up to 4M views per video. Founder content drove 1.9M views, strengthening brand personality alongside clinical credibility.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">Content breakdown</div>
+  <div class="type-tabs">
+    <button class="ttab on" onclick="switchTab('ai')">AI Content</button>
+    <button class="ttab" onclick="switchTab('founder')">Edu Founder</button>
+    <button class="ttab" onclick="switchTab('medical')">Medical Edu</button>
+  </div>
+
+  <div class="type-panel on" id="panel-ai">
+    <div class="type-name">AI Content Creation</div>
+    <div class="type-desc">AI-generated creatives that simplify complex nutrition science into digestible, engaging educational content — helping audiences understand the brand's unique value.</div>
+    <div class="vid-grid">
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/18qCoG6drqQjqgkooqdDrvsse1kL4eubm/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">519K views</div><div class="vid-label">AI Content #1</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1waUN4A4fi63u5qqN-p9HrmjuQfXTTIN3/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">191K views</div><div class="vid-label">AI Content #2</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1D1vyebFBwtnAhEQHipjFB83UuzkBlnbR/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">679K views</div><div class="vid-label">AI Content #3</div></div></div>
+    </div>
+  </div>
+
+  <div class="type-panel" id="panel-founder">
+    <div class="type-name">Edu Founder</div>
+    <div class="type-desc">Founder storytelling that humanizes the brand and builds emotional connection by positioning founders as trusted industry experts.</div>
+    <div class="vid-grid">
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1aWd0Bkc1yhobOSq1VaVhKN4yIjd_sRaA/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">1.9M views</div><div class="vid-label">Edu Founder #1</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1inMtrlgFVopiXisD4mVAn7Ij5xGqkFvg/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">678K views</div><div class="vid-label">Edu Founder #2</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/18agEWZwEspDmS4JpVrnZYYoZstt4exbs/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">179K views</div><div class="vid-label">Edu Founder #3</div></div></div>
+    </div>
+  </div>
+
+  <div class="type-panel" id="panel-medical">
+    <div class="type-name">Medical Education</div>
+    <div class="type-desc">Certified pediatrician and clinical nutritionist collaborations that establish clinical authority — translating scientific information into credible, audience-friendly content.</div>
+    <div class="vid-grid">
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1a7OM_JkQCLAgYNI0xaOFgLXmcBB2orDC/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">1.9M views</div><div class="vid-label">Medical Edu #1</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1lNF1NoFDepAmfqetPwDHtjVQjOev51r9/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">1.4M views</div><div class="vid-label">Medical Edu #2</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1etIGcyUuGON2XhlboyCjKo-1rQ-6MTrT/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">4M views</div><div class="vid-label">Medical Edu #3</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1Gb9ol2FapNxei3ASQnY24bTrgm6qSUbZ/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">1.6M views</div><div class="vid-label">Medical Edu #4</div></div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">Key takeaway</div>
+  <div class="takeaway">
+    <div class="tw-n">Creative insight</div>
+    <div class="tw-b">When parents trust the source, they share the content. Medical expert collaborations drove the strongest reach in this category because credibility, not promotion, is what moves health-conscious buyers.</div>
+  </div>
+
+  <div class="nav-btns">
+    <a href="/bumbu-bunda/ugc" class="nbtn ghost">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      UGC Strategy
+    </a>
+    <a href="/skilvul/social-media" class="nbtn solid">
+      Next: Skilvul Social Media
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+  </div>
+
+</div>
+
+<script>
+function switchTab(type) {
+  document.querySelectorAll('.ttab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.type-panel').forEach(p => p.classList.remove('on'));
+  event.target.classList.add('on');
+  document.getElementById('panel-' + type).classList.add('on');
+}
+</script>
+</body>
+</html>

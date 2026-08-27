@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOL Management — Skilvul · Alfi Istiqomah</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F8F7FF;--ink:#120C2E;--purple:#5B21B6;--purple-md:#7C3AED;--muted:#6B6880;--bd:#E4E0F0;--bd-purple:rgba(91,33,182,.2);--white:#fff}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65;min-height:100vh}
+h1,h2{font-family:'Space Grotesk',sans-serif}
+.nav{position:sticky;top:0;z-index:99;background:rgba(248,247,255,.92);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--bd);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.nav-logo span{color:var(--purple)}
+.nav-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .15s}
+.nav-back:hover{color:var(--purple)}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5}
+.hero{background:linear-gradient(135deg,#0D0620,#1E0A4A,#2D1070);padding:40px 24px 32px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(124,58,237,.2);top:-80px;right:-60px}
+.hero-inner{max-width:860px;margin:0 auto;position:relative}
+.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(167,139,250,.7);margin-bottom:10px}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:700;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:6px}
+.hero-title em{color:#A78BFA;font-style:italic}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:20px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.htag{font-size:11px;font-weight:600;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);border:0.5px solid rgba(255,255,255,.15);padding:4px 10px;border-radius:20px}
+.hero-stat-single{background:rgba(13,6,32,.6);border-radius:10px;padding:20px 24px;display:inline-block}
+.hs-n{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:#fff;line-height:1}
+.hs-n em{color:#fff;font-style:normal}
+.hs-l{font-size:12px;color:rgba(255,255,255,.35);margin-top:5px}
+.body{max-width:860px;margin:0 auto;padding:32px 24px 60px}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
+.divider{height:0.5px;background:var(--bd);margin:28px 0}
+.psi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.psi{border-radius:10px;padding:16px}
+.psi-p{background:#FEF2F2;border:0.5px solid #FECACA}
+.psi-s{background:#EFF6FF;border:0.5px solid #BFDBFE}
+.psi-i{background:#F0FDF4;border:0.5px solid #BBF7D0}
+.psi-lbl{font-size:11px;font-weight:700;margin-bottom:6px}
+.psi-p .psi-lbl{color:#DC2626}.psi-s .psi-lbl{color:#2563EB}.psi-i .psi-lbl{color:#16A34A}
+.psi-txt{font-size:12px;color:#374151;line-height:1.6}
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vid-card{border:0.5px solid var(--bd-purple);border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#1E0A4A,#2D1070)}
+.vid-thumb{aspect-ratio:9/16;overflow:hidden;background:#0D0620}
+.vid-thumb iframe{width:100%;height:100%;border:none;display:block}
+.vid-meta{padding:8px 10px}
+.vid-label{font-size:10px;color:rgba(255,255,255,.5)}
+.takeaway{background:var(--white);border-left:3px solid var(--purple);border-radius:0 10px 10px 0;padding:16px 18px;border-top:0.5px solid var(--bd);border-right:0.5px solid var(--bd);border-bottom:0.5px solid var(--bd)}
+.tw-n{font-size:10px;font-weight:700;color:var(--purple);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.tw-b{font-size:13px;color:var(--muted);line-height:1.65}
+.nav-btns{display:flex;gap:10px;margin-top:32px;padding-top:24px;border-top:0.5px solid var(--bd)}
+.nbtn{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;padding:10px 20px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:all .18s}
+.nbtn.ghost{border:0.5px solid var(--bd);color:var(--muted);background:var(--white)}
+.nbtn.ghost:hover{border-color:var(--purple);color:var(--purple)}
+.nbtn.solid{background:var(--purple);color:#fff}
+.nbtn.solid:hover{background:var(--purple-md)}
+.nbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">alfi<span>.</span></div>
+  <a href="/" class="nav-back">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to portfolio
+  </a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Skilvul · KOL Management · Oct 2022 – Oct 2024</div>
+    <h1 class="hero-title">KOL Management — <em>50+ Campaigns</em></h1>
+    <div class="hero-sub">PT Impactbyte Teknologi Edukasi · EdTech · Remote, Full-time</div>
+    <div class="hero-tags">
+      <span class="htag">Creator Management</span>
+      <span class="htag">Campaign Strategy</span>
+      <span class="htag">Talent Scouting</span>
+      <span class="htag">Performance Reporting</span>
+    </div>
+    <div class="hero-stat-single">
+      <div class="hs-n"><em>50+</em></div>
+      <div class="hs-l">Influencer campaigns successfully managed</div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <div class="sec-label">The challenge and approach</div>
+  <div class="psi-grid">
+    <div class="psi psi-p">
+      <div class="psi-lbl">🔴 Problem</div>
+      <div class="psi-txt">Skilvul needed trusted voices from within the tech community to deliver the message in a way that felt credible and relatable to aspiring digital learners.</div>
+    </div>
+    <div class="psi psi-s">
+      <div class="psi-lbl">🔵 Solution</div>
+      <div class="psi-txt">Managed the full KOL campaign cycle end-to-end: talent scouting, negotiation, creative briefing, content review, and performance reporting. Each creator was selected based on audience fit and relevance to Skilvul's learning programs.</div>
+    </div>
+    <div class="psi psi-i">
+      <div class="psi-lbl">🟢 Impact</div>
+      <div class="psi-txt">Successfully managed 50+ influencer campaigns across TikTok and Instagram, consistently delivering creator content that aligned with brand standards and campaign objectives.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">Campaign examples</div>
+  <div class="vid-grid">
+    <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1wEWSMsWi7a/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-label">KOL Campaign #1</div></div></div>
+    <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1khtA2z5ek1/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-label">KOL Campaign #2</div></div></div>
+    <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1NZzr5XY2OB/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-label">KOL Campaign #3</div></div></div>
+    <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1svddvpncu6/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-label">KOL Campaign #4</div></div></div>
+    <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/10cGnAV0y5d/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-label">KOL Campaign #5</div></div></div>
+    <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1CngfX_whTf/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-label">KOL Campaign #6</div></div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">Key takeaway</div>
+  <div class="takeaway">
+    <div class="tw-n">Strategic insight</div>
+    <div class="tw-b">The right creator does more than extend reach. When talent selection is grounded in audience relevance, creator content becomes a trust bridge between the brand and its most valuable potential learners.</div>
+  </div>
+
+  <div class="nav-btns">
+    <a href="/skilvul/social-media" class="nbtn ghost">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Social Media
+    </a>
+    <a href="/skilvul/seo-content" class="nbtn solid">
+      Next: SEO Content
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+  </div>
+
+</div>
+</body>
+</html>

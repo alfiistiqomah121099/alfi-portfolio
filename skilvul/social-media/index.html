@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Strategy — Skilvul · Alfi Istiqomah</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F8F7FF;--ink:#120C2E;--purple:#5B21B6;--purple-md:#7C3AED;--muted:#6B6880;--bd:#E4E0F0;--bd-purple:rgba(91,33,182,.2);--white:#fff}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65;min-height:100vh}
+h1,h2{font-family:'Space Grotesk',sans-serif}
+.nav{position:sticky;top:0;z-index:99;background:rgba(248,247,255,.92);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--bd);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.nav-logo span{color:var(--purple)}
+.nav-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .15s}
+.nav-back:hover{color:var(--purple)}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5}
+.hero{background:linear-gradient(135deg,#0D0620,#1E0A4A,#2D1070);padding:40px 24px 32px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(124,58,237,.2);top:-80px;right:-60px}
+.hero-inner{max-width:860px;margin:0 auto;position:relative}
+.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(167,139,250,.7);margin-bottom:10px}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:700;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:6px}
+.hero-title em{color:#A78BFA;font-style:italic}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:20px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.htag{font-size:11px;font-weight:600;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);border:0.5px solid rgba(255,255,255,.15);padding:4px 10px;border-radius:20px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden}
+.hs{background:rgba(13,6,32,.6);padding:14px 16px}
+.hs-n{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff;line-height:1}
+.hs-n em{color:#fff;font-style:normal}
+.hs-l{font-size:10px;color:rgba(255,255,255,.35);margin-top:4px}
+.body{max-width:860px;margin:0 auto;padding:32px 24px 60px}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
+.divider{height:0.5px;background:var(--bd);margin:28px 0}
+.psi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.psi{border-radius:10px;padding:16px}
+.psi-p{background:#FEF2F2;border:0.5px solid #FECACA}
+.psi-s{background:#EFF6FF;border:0.5px solid #BFDBFE}
+.psi-i{background:#F0FDF4;border:0.5px solid #BBF7D0}
+.psi-lbl{font-size:11px;font-weight:700;margin-bottom:6px}
+.psi-p .psi-lbl{color:#DC2626}.psi-s .psi-lbl{color:#2563EB}.psi-i .psi-lbl{color:#16A34A}
+.psi-txt{font-size:12px;color:#374151;line-height:1.6}
+.type-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.ttab{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;color:var(--muted);cursor:pointer;border-radius:20px;border:1.5px solid var(--bd);background:var(--white);transition:all .18s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.ttab::after{content:"→";font-size:11px;opacity:0;transition:opacity .15s,transform .15s;transform:translateX(-4px)}
+.ttab:hover::after{opacity:1;transform:translateX(0)}
+.ttab.on{color:#fff;background:var(--purple);border-color:var(--purple)}
+.ttab.on::after{display:none}
+.ttab:hover:not(.on){border-color:var(--purple);color:var(--purple)}
+.type-panel{display:none}.type-panel.on{display:block}
+.type-name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.type-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px;max-width:560px}
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vid-grid-5{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vid-card{border:0.5px solid var(--bd-purple);border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#1E0A4A,#2D1070)}
+.vid-thumb{aspect-ratio:9/16;overflow:hidden;background:#0D0620}
+.vid-thumb iframe{width:100%;height:100%;border:none;display:block}
+.vid-meta{padding:8px 10px}
+.vid-views{font-size:11px;font-weight:700;color:#A78BFA}
+.vid-label{font-size:10px;color:rgba(255,255,255,.4);margin-top:2px}
+.vid-no-views{font-size:10px;color:rgba(255,255,255,.4)}
+.takeaway{background:var(--white);border-left:3px solid var(--purple);border-radius:0 10px 10px 0;padding:16px 18px;border-top:0.5px solid var(--bd);border-right:0.5px solid var(--bd);border-bottom:0.5px solid var(--bd)}
+.tw-n{font-size:10px;font-weight:700;color:var(--purple);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.tw-b{font-size:13px;color:var(--muted);line-height:1.65}
+.nav-btns{display:flex;gap:10px;margin-top:32px;padding-top:24px;border-top:0.5px solid var(--bd)}
+.nbtn{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;padding:10px 20px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:all .18s}
+.nbtn.ghost{border:0.5px solid var(--bd);color:var(--muted);background:var(--white)}
+.nbtn.ghost:hover{border-color:var(--purple);color:var(--purple)}
+.nbtn.solid{background:var(--purple);color:#fff}
+.nbtn.solid:hover{background:var(--purple-md)}
+.nbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">alfi<span>.</span></div>
+  <a href="/" class="nav-back">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to portfolio
+  </a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Skilvul · Social Media Strategy · Oct 2022 – Oct 2024</div>
+    <h1 class="hero-title">Social Media Strategy — <em>Organic Growth</em></h1>
+    <div class="hero-sub">PT Impactbyte Teknologi Edukasi · EdTech · Remote, Full-time</div>
+    <div class="hero-tags">
+      <span class="htag">Social Media Strategy</span>
+      <span class="htag">Content Pillars</span>
+      <span class="htag">Copywriting</span>
+      <span class="htag">Visual Art Direction</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n"><em>+85</em>%</div><div class="hs-l">Organic reach</div></div>
+      <div class="hs"><div class="hs-n"><em>+26.9</em>%</div><div class="hs-l">Follower growth</div></div>
+      <div class="hs"><div class="hs-n"><em>5.95</em>%</div><div class="hs-l">Best ER</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <div class="sec-label">The challenge and approach</div>
+  <div class="psi-grid">
+    <div class="psi psi-p">
+      <div class="psi-lbl">🔴 Problem</div>
+      <div class="psi-txt">Skilvul needed to grow its social media presence while staying relevant to a highly selective tech-savvy audience. The challenge was building content that could serve different audience goals at the same time: awareness, trust, and conversion.</div>
+    </div>
+    <div class="psi psi-s">
+      <div class="psi-lbl">🔵 Solution</div>
+      <div class="psi-txt">Built a 3-pillar content strategy where each pillar served a specific role. Entertain content drove reach through trending formats. Education content deepened trust and boosted saves, shares, and engagement. Promotion content converted warm audiences into course registrations and leads.</div>
+    </div>
+    <div class="psi psi-i">
+      <div class="psi-lbl">🟢 Impact</div>
+      <div class="psi-txt">Grew organic reach by 85% and follower base by 26.9%. Achieved a best engagement rate of 5.95%, with each content pillar consistently contributing to its intended goal.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">Content breakdown</div>
+  <div class="type-tabs">
+    <button class="ttab on" onclick="switchTab('entertain')">Entertain</button>
+    <button class="ttab" onclick="switchTab('education')">Education</button>
+    <button class="ttab" onclick="switchTab('promotion')">Promotion</button>
+  </div>
+
+  <div class="type-panel on" id="panel-entertain">
+    <div class="type-name">Entertain Content</div>
+    <div class="type-desc">Trend-driven content that taps into current formats to pull in new audiences and expand reach organically.</div>
+    <div class="vid-grid-5">
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/13XfPKDhj86SR2y3SHm0QkXrLG2BR8ITH/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">987K views</div><div class="vid-label">Entertain #1</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1UAxH5fcBh8XeMwKdbey5oka5Q8He8t4M/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">1.5M views</div><div class="vid-label">Entertain #2</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1CslWK5TjFojB4HpoUYF9T1yPyElda_PY/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">104K views</div><div class="vid-label">Entertain #3</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/15ZHxcO-MQ0oP7ivhIcUdyftz78AAHD-y/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">56.4K views</div><div class="vid-label">Entertain #4</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1wXMYrzb1H_cJTrwU6luLtqMLy_NS9Drs/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-views">132K views</div><div class="vid-label">Entertain #5</div></div></div>
+    </div>
+  </div>
+
+  <div class="type-panel" id="panel-education">
+    <div class="type-name">Education Content</div>
+    <div class="type-desc">Educational content that deepens audience trust and drives saves, shares, and engagement from existing followers.</div>
+    <div class="vid-grid-5">
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1bvMNeti-9zdKxIB_zpNPO4svbvm5pwHx/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-no-views">Education #1</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/16N2WjbOTO5SLYXrqt4m-nXNUis1-3c9Y/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-no-views">Education #2</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/13bjdT7Pv5inVrHjLK0UUGOBp-itpAWBq/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-no-views">Education #3</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/17q68EHUn85_ObAC6DDY8Jjg2l3omoMWq/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-no-views">Education #4</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1aXO30H9Qm5XjF_od384kq4GyUspLU3HB/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-no-views">Education #5</div></div></div>
+    </div>
+  </div>
+
+  <div class="type-panel" id="panel-promotion">
+    <div class="type-name">Promotion Content</div>
+    <div class="type-desc">Campaign content designed to convert warm audiences into course registrations and leads.</div>
+    <div class="vid-grid-5">
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/14eMa_IJt0KtMjObF9_6vv0gvNrt4WW9c/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-no-views">Promotion #1</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1fLubEBeTBs16iX609XMqh89nbgDbJF18/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-no-views">Promotion #2</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/13neOqmTVGk9FzvK9iM_rlg0vKWQ9VPLo/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-no-views">Promotion #3</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1O3socoswr2tbYNHhG45KR0S6tHfwTUjp/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-no-views">Promotion #4</div></div></div>
+      <div class="vid-card"><div class="vid-thumb"><iframe src="https://drive.google.com/file/d/1x3zjBIp4ESNF6qN8QQ5GdxCzguMjelN6/preview" allow="autoplay" allowfullscreen></iframe></div><div class="vid-meta"><div class="vid-no-views">Promotion #5</div></div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">Key takeaway</div>
+  <div class="takeaway">
+    <div class="tw-n">Strategic insight</div>
+    <div class="tw-b">Each content pillar had a job. Entertainment expanded reach, education built loyalty, and promotion drove action. When all three worked together, growth became sustainable rather than dependent on any single content type.</div>
+  </div>
+
+  <div class="nav-btns">
+    <a href="/bumbu-bunda/edu-content" class="nbtn ghost">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      BB Edu Content
+    </a>
+    <a href="/skilvul/kol-management" class="nbtn solid">
+      Next: KOL Management
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+  </div>
+
+</div>
+
+<script>
+function switchTab(type) {
+  document.querySelectorAll('.ttab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.type-panel').forEach(p => p.classList.remove('on'));
+  event.target.classList.add('on');
+  document.getElementById('panel-' + type).classList.add('on');
+}
+</script>
+</body>
+</html>
